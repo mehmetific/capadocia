@@ -1,0 +1,12 @@
+baseURL = "https://www.capadocia.info.tr/"
+locale = "en"
+title = "Capadocia Info"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "Información de viaje sobre Capadocia, Turquía."
+  author = "Capadocia Info"

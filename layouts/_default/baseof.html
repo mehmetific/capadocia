@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}">Inicio</a><a href="{{ site.Home.RelPermalink }}#articulos">Artículos</a></nav>
+    </header>
+    <main>{{ block "main" . }}{{ end }}</main>
+    <footer>Capadocia Info · Información de viaje sobre Capadocia, Turquía.</footer>
+  </body>
+</html>
