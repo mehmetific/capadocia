@@ -1,5 +1,6 @@
 baseURL = "https://www.capadocia.info.tr/"
-locale = "en"
+locale = "es-ES"
+defaultContentLanguage = "es"
 title = "Capadocia Info"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "section"]
@@ -8,5 +9,7 @@ disableKinds = ["taxonomy", "term", "section"]
   unsafe = true
 
 [params]
-  description = "Información de viaje sobre Capadocia, Turquía."
+  description = "Guías prácticas para viajar a Capadocia: qué ver, itinerarios, globos aerostáticos, valles, historia y consejos locales."
   author = "Capadocia Info"
+  socialImage = "images/capadocia.png"
+  keywords = ["Capadocia", "viaje a Capadocia", "qué ver en Capadocia", "globos aerostáticos", "Göreme", "Turquía"]

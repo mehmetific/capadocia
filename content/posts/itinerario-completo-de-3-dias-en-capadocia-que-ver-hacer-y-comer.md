@@ -1,7 +1,8 @@
 ---
 title: "Itinerario completo de 3 días en Capadocia: qué ver, hacer y comer"
 date: 2026-05-06
-description: "Visitar Capadocia es descubrir uno de los destinos más sorprendentes de Turquía. Entre paisajes volcánicos, ciudades subterráneas y amaneceres llenos de globos aerostáticos, cada d"
+description: "Itinerario de 3 días en Capadocia con valles, globos, ciudades subterráneas, Göreme, gastronomía turca y consejos para organizar el viaje."
+imageAlt: "Itinerario de viaje de tres días por Capadocia, Turquía"
 featureImage: "images/tres_dias_en_capadocia.png"
 ---
 <p>Visitar Capadocia es descubrir uno de los destinos más sorprendentes de Turquía. Entre paisajes volcánicos, ciudades subterráneas y amaneceres llenos de globos aerostáticos, cada día ofrece una experiencia diferente. Aquí tienes un plan completo de 3 días para aprovechar al máximo tu viaje.</p>

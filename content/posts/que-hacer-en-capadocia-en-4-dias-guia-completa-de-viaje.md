@@ -1,7 +1,8 @@
 ---
 title: "Qué hacer en Capadocia en 4 días: guía completa de viaje"
 date: 2026-05-06
-description: "Capadocia es uno de los destinos más mágicos de Turquía, famoso por sus paisajes volcánicos, ciudades subterráneas y amaneceres llenos de globos aerostáticos. Si estás planeando un"
+description: "Qué hacer en Capadocia en 4 días: ruta con globos aerostáticos, valles, Derinkuyu, Ihlara, Avanos y Çavuşin para organizar tu viaje."
+imageAlt: "Guía de cuatro días para descubrir Capadocia, Turquía"
 featureImage: "images/capadocia_en_4_dias.png"
 ---
 <p>Capadocia es uno de los destinos más mágicos de Turquía, famoso por sus paisajes volcánicos, ciudades subterráneas y amaneceres llenos de globos aerostáticos. Si estás planeando una escapada, este itinerario de 4 días te ayudará a descubrir lo mejor de Capadocia de forma cómoda y organizada.</p>

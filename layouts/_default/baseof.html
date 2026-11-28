@@ -1,10 +1,41 @@
 <!doctype html>
-<html lang="{{ site.Language.Lang }}">
+<html lang="{{ site.Language.Locale }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    {{- $description := .Description | default site.Params.description -}}
+    {{- $title := site.Title -}}
+    {{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end -}}
+    {{- $imagePath := .Params.featureImage | default site.Params.socialImage -}}
+    {{- $image := resources.Get $imagePath -}}
+    <meta name="description" content="{{ $description }}">
+    <meta name="author" content="{{ site.Params.author }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ .Permalink }}">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{ with $image }}<meta property="og:image" content="{{ .Permalink }}">
+    <meta property="og:image:width" content="{{ .Width }}">
+    <meta property="og:image:height" content="{{ .Height }}">{{ end }}
+    {{ if .IsPage }}<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+    <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    {{ with $image }}<meta name="twitter:image" content="{{ .Permalink }}">{{ end }}
+    {{ if .IsHome }}
+      {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" $description "inLanguage" "es-ES" -}}
+      <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+    {{ else if .IsPage }}
+      {{- $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "url" .Permalink "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" "es-ES" "author" (dict "@type" "Organization" "name" site.Params.author) "publisher" (dict "@type" "Organization" "name" site.Title) -}}
+      {{- with $image }}{{ $schema = merge $schema (dict "image" .Permalink) }}{{ end -}}
+      <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+    {{ end }}
     <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   </head>
   <body>
@@ -13,6 +44,6 @@
       <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}">Inicio</a><a href="{{ site.Home.RelPermalink }}#articulos">Artículos</a><a href="{{ "sobre/" | relURL }}">Sobre</a></nav>
     </header>
     <main>{{ block "main" . }}{{ end }}</main>
-    <footer>Capadocia Info · Información de viaje sobre Capadocia, Turquía.</footer>
+    <footer>Capadocia Info · Información de viaje sobre Capadocia, Turquía. <a href="{{ "sobre/" | relURL }}">Sobre este blog</a></footer>
   </body>
 </html>
