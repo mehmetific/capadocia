@@ -1,5 +1,5 @@
 baseURL = "https://www.capadocia.info.tr/"
-locale = "es-ES"
+languageCode = "es-ES"
 defaultContentLanguage = "es"
 title = "Capadocia Info"
 enableRobotsTXT = true
