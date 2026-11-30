@@ -1,5 +1,6 @@
 {{ define "main" }}
   <section class="hero"><p class="eyebrow">Turquía central</p><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></section>
   <section class="intro">{{ .Content }}</section>
-  <section id="articulos" class="cards" aria-label="Artículos">{{ range where site.RegularPages "Section" "posts" | collections.Reverse }}<article><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a class="arrow" href="{{ .RelPermalink }}" aria-label="Leer {{ .Title }}">Leer artículo <span aria-hidden="true">→</span></a></article>{{ end }}</section>
+  <h2 class="cards-heading">Artículos para planear tu viaje</h2>
+  <section id="articulos" class="cards" aria-label="Artículos">{{ range where site.RegularPages "Section" "posts" | collections.Reverse }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="arrow" href="{{ .RelPermalink }}" aria-label="Leer {{ .Title }}">Leer artículo <span aria-hidden="true">→</span></a></article>{{ end }}</section>
 {{ end }}
