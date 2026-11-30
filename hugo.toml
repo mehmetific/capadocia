@@ -12,4 +12,5 @@ disableKinds = ["taxonomy", "term", "section"]
   description = "Guías prácticas para viajar a Capadocia: qué ver, itinerarios, globos aerostáticos, valles, historia y consejos locales."
   author = "Capadocia Info"
   socialImage = "images/capadocia.png"
+  socialImageAlt = "Globos aerostáticos sobre Capadocia al amanecer"
   keywords = ["Capadocia", "viaje a Capadocia", "qué ver en Capadocia", "globos aerostáticos", "Göreme", "Turquía"]

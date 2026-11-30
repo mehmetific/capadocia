@@ -1,6 +1,11 @@
 {{ define "main" }}
-  <section class="hero"><p class="eyebrow">Turquía central</p><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></section>
-  <section class="intro">{{ .Content }}</section>
+  <div class="home-intro">
+    <div class="home-copy">
+      <section class="hero"><p class="eyebrow">Turquía central</p><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></section>
+      <section class="intro">{{ .Content }}</section>
+    </div>
+    {{ with resources.Get "images/capadocia.png" }}<img class="home-image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Vista panorámica de Capadocia al amanecer con globos aerostáticos" fetchpriority="high">{{ end }}
+  </div>
   <h2 class="cards-heading">Artículos para planear tu viaje</h2>
   <section id="articulos" class="cards" aria-label="Artículos">{{ range where site.RegularPages "Section" "posts" | collections.Reverse }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="arrow" href="{{ .RelPermalink }}" aria-label="Leer {{ .Title }}">Leer artículo <span aria-hidden="true">→</span></a></article>{{ end }}</section>
 {{ end }}
